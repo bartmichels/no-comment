@@ -2,7 +2,7 @@
 set -eu
 
 language_directory=$(dirname "$0")
-rule_directory="$language_directory/../rules"
+rule_directory="$language_directory/../ast-grep-rules"
 found_any=0
 
 for file_path in "$@"; do

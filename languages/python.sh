@@ -2,7 +2,7 @@
 set -eu
 
 language_directory=$(cd "$(dirname "$0")" && pwd)
-rule_directory="$language_directory/../rules"
+rule_directory="$language_directory/../ast-grep-rules"
 found_any=0
 
 for rule_name in python python-docstrings; do
