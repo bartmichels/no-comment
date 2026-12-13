@@ -66,7 +66,7 @@ class ExtensionCoverage(unittest.TestCase):
             write_file(directory, "archive.tar", "payload\n")
             result = run_check(directory)
             self.assertEqual(result.returncode, 1)
-            self.assertIn("no comment strategy", result.stdout)
+            self.assertIn("no entry in languages.json", result.stdout)
 
     def test_an_extension_can_be_declared_unchecked(self):
         with tempfile.TemporaryDirectory() as directory:

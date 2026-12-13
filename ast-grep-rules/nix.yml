@@ -1,0 +1,9 @@
+id: no-comments-in-nix
+language: nix
+severity: error
+message: comments are banned
+rule:
+  all:
+    - any:
+        - kind: comment
+    - not: { regex: '^#!' }

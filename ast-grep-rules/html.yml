@@ -4,5 +4,6 @@ severity: error
 message: comments are banned
 rule:
   all:
-    - kind: comment
+    - any:
+        - kind: comment
     - not: { regex: '^#!' }

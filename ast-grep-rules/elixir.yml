@@ -1,0 +1,9 @@
+id: no-comments-in-elixir
+language: elixir
+severity: error
+message: comments are banned
+rule:
+  all:
+    - any:
+        - kind: comment
+    - not: { regex: '^#!' }

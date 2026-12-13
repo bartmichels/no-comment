@@ -1,0 +1,10 @@
+id: no-comments-in-kotlin
+language: kotlin
+severity: error
+message: comments are banned
+rule:
+  all:
+    - any:
+        - kind: line_comment
+        - kind: multiline_comment
+    - not: { regex: '^#!' }
