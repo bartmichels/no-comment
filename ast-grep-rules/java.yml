@@ -1,0 +1,10 @@
+id: no-comments-in-java
+language: java
+severity: error
+message: comments are banned
+rule:
+  all:
+    - any:
+        - kind: line_comment
+        - kind: block_comment
+    - not: { regex: '^#!' }
