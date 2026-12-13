@@ -1,0 +1,8 @@
+id: no-docstrings-in-python
+language: python
+severity: error
+message: docstrings are banned
+rule:
+  all:
+    - kind: expression_statement
+    - has: { kind: string }

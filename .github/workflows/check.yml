@@ -10,8 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: install-ast-grep
+        run: npm install --global @ast-grep/cli
+
       - name: run-the-checker-on-itself
-        run: python3 -m no_comment
+        run: ./check.sh
 
       - name: run-unit-tests
         run: python3 -m unittest discover --start-directory tests --top-level-directory .

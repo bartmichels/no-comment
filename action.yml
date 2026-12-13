@@ -19,17 +19,19 @@ runs:
   using: composite
   steps:
     - shell: bash
+      run: npm install --global @ast-grep/cli
+    - shell: bash
       env:
         CHECKER_ROOT: ${{ inputs.root }}
         CHECKER_ALLOW: ${{ inputs.allow }}
         CHECKER_UNCHECKED: ${{ inputs['unchecked-extensions'] }}
       run: |
-        set -euo pipefail
-        arguments=(--root "$CHECKER_ROOT")
+        set -eu
+        arguments="--root $CHECKER_ROOT"
         for allowed in $CHECKER_ALLOW; do
-          arguments+=(--allow "$allowed")
+          arguments="$arguments --allow $allowed"
         done
         for extension in $CHECKER_UNCHECKED; do
-          arguments+=(--unchecked-extension "$extension")
+          arguments="$arguments --unchecked-extension $extension"
         done
-        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m no_comment "${arguments[@]}"
+        "$GITHUB_ACTION_PATH/check.sh" $arguments
