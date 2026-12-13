@@ -58,43 +58,47 @@ class CommentChecking(unittest.TestCase):
             self.assertIn("comments are banned", result.stdout)
 
 
-class MarkdownChecking(unittest.TestCase):
-    def test_a_markdown_file_fails(self):
+class MarkupChecking(unittest.TestCase):
+    def test_a_markdown_file_is_allowed_to_exist(self):
         with tempfile.TemporaryDirectory() as directory:
             write_file(directory, "notes.md", "text\n")
             result = run_checker(directory, ["notes.md"])
-            self.assertEqual(result.returncode, 1)
-            self.assertIn("markdown documents are banned", result.stdout)
-
-    def test_an_allowed_markdown_file_passes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            write_file(directory, "spec.md", "text\n")
-            result = run_checker(directory, ["--allow", "spec.md", "spec.md"])
             self.assertEqual(result.returncode, 0)
             self.assertEqual(result.stdout, "")
 
-    def test_allowing_one_markdown_file_does_not_allow_another(self):
+    def test_an_html_comment_in_markdown_fails(self):
         with tempfile.TemporaryDirectory() as directory:
-            write_file(directory, "spec.md", "text\n")
-            write_file(directory, "notes.md", "text\n")
-            result = run_checker(directory, ["--allow", "spec.md", "spec.md", "notes.md"])
+            write_file(directory, "notes.md", "text\n<!-- explanation -->\n")
+            result = run_checker(directory, ["notes.md"])
             self.assertEqual(result.returncode, 1)
-            self.assertIn("notes.md", result.stdout)
-            self.assertNotIn("spec.md", result.stdout)
+            self.assertIn("comments are banned", result.stdout)
+
+    def test_an_html_comment_is_located_by_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "page.html", "<p>text</p> <!-- explanation -->\n")
+            result = run_checker(directory, ["page.html"])
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("page.html:1:13:", result.stdout)
+
+    def test_an_allowed_path_skips_its_comment_check(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "vendored.md", "<!-- explanation -->\n")
+            result = run_checker(directory, ["--allow", "vendored.md", "vendored.md"])
+            self.assertEqual(result.returncode, 0)
 
 
 class ExtensionCoverage(unittest.TestCase):
     def test_an_extension_without_a_strategy_fails(self):
         with tempfile.TemporaryDirectory() as directory:
-            write_file(directory, "diagram.svg", "<svg></svg>\n")
-            result = run_checker(directory, ["diagram.svg"])
+            write_file(directory, "archive.tar", "payload\n")
+            result = run_checker(directory, ["archive.tar"])
             self.assertEqual(result.returncode, 1)
             self.assertIn("has no comment strategy", result.stdout)
 
     def test_an_extension_can_be_declared_unchecked(self):
         with tempfile.TemporaryDirectory() as directory:
-            write_file(directory, "diagram.svg", "<svg></svg>\n")
-            result = run_checker(directory, ["--unchecked-extension", "svg", "diagram.svg"])
+            write_file(directory, "archive.tar", "payload\n")
+            result = run_checker(directory, ["--unchecked-extension", "tar", "archive.tar"])
             self.assertEqual(result.returncode, 0)
 
     def test_an_extension_without_comment_syntax_passes(self):

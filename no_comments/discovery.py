@@ -49,7 +49,7 @@ PYTHON_EXTENSIONS = frozenset({".py"})
 
 LEAN_EXTENSIONS = frozenset({".lean"})
 
-MARKDOWN_EXTENSIONS = frozenset({".md", ".markdown"})
+HTML_COMMENT_EXTENSIONS = frozenset({".md", ".markdown", ".html", ".htm", ".xml", ".svg"})
 
 EXTENSIONS_WITHOUT_COMMENT_SYNTAX = frozenset({
     ".json",
@@ -95,9 +95,6 @@ def classify_file(path: str, unchecked_extensions: frozenset = frozenset()) -> s
 
     lowercased_extension = extension_of(path)
 
-    if lowercased_extension in MARKDOWN_EXTENSIONS:
-        return "markdown"
-
     if lowercased_extension in PYTHON_EXTENSIONS:
         return "python"
 
@@ -106,6 +103,9 @@ def classify_file(path: str, unchecked_extensions: frozenset = frozenset()) -> s
 
     if lowercased_extension in HASH_COMMENT_EXTENSIONS:
         return "hash"
+
+    if lowercased_extension in HTML_COMMENT_EXTENSIONS:
+        return "html"
 
     if lowercased_extension in EXTENSIONS_WITHOUT_COMMENT_SYNTAX:
         return "exempt"

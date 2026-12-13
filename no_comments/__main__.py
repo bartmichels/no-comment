@@ -6,10 +6,11 @@ from typing import Dict, FrozenSet, List, Tuple
 
 from . import discovery
 from . import hash_source
+from . import html_source
 from . import lean
 from . import python_source
 
-FILE_KINDS_COUNTED = ("python", "lean", "hash", "markdown", "exempt", "unknown")
+FILE_KINDS_COUNTED = ("python", "lean", "hash", "html", "exempt", "unknown")
 
 
 def check_paths(
@@ -28,10 +29,6 @@ def check_paths(
 
         file_kind = discovery.classify_file(file_path, unchecked_extensions)
         counts[file_kind] += 1
-
-        if file_kind == "markdown":
-            messages.append(f"{file_path}: markdown documents are banned")
-            continue
 
         if file_kind == "exempt":
             continue
@@ -70,6 +67,12 @@ def check_paths(
         elif file_kind == "hash":
             for violation in hash_source.find_hash_comment_violations(source_text):
                 messages.append(f"{file_path}:{violation.line_number}: comments are banned")
+
+        elif file_kind == "html":
+            for violation in html_source.find_html_comment_violations(source_text):
+                messages.append(
+                    f"{file_path}:{violation.line_number}:{violation.column_number}:"
+                    " comments are banned")
 
     return messages, counts, unreadable_paths
 
