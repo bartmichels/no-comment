@@ -1,4 +1,4 @@
-name: no-comments
+name: no-comment
 description: Check that a repository contains no comments
 
 inputs:
@@ -32,4 +32,4 @@ runs:
         for extension in $CHECKER_UNCHECKED; do
           arguments+=(--unchecked-extension "$extension")
         done
-        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m no_comments "${arguments[@]}"
+        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m no_comment "${arguments[@]}"

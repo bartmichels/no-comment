@@ -1,6 +1,6 @@
 import unittest
 
-from no_comments.hash_source import find_hash_comment_violations
+from no_comment.hash_source import find_hash_comment_violations
 
 
 class WholeLineCommentDetection(unittest.TestCase):

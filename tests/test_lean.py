@@ -1,6 +1,6 @@
 import unittest
 
-from no_comments.lean import find_lean_comment_violations
+from no_comment.lean import find_lean_comment_violations
 
 
 class LineCommentDetection(unittest.TestCase):
