@@ -1,0 +1,8 @@
+id: no-comments-in-html
+language: html
+severity: error
+message: comments are banned
+rule:
+  all:
+    - kind: comment
+    - not: { regex: '^#!' }
