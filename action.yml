@@ -1,5 +1,5 @@
 name: no-comments
-description: Check that a repository contains no comments and no markdown files
+description: Check that a repository contains no comments
 
 inputs:
   root:
@@ -7,7 +7,7 @@ inputs:
     required: false
     default: "."
   allow:
-    description: Space separated paths that are permitted to exist or to contain comments
+    description: Space separated paths that are permitted to contain comments
     required: false
     default: ""
   unchecked-extensions:
