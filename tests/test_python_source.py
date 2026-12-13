@@ -1,6 +1,6 @@
 import unittest
 
-from no_comments.python_source import (
+from no_comment.python_source import (
     find_all_python_violations,
     find_python_comment_violations,
     find_python_docstring_violations,

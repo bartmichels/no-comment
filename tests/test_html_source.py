@@ -1,6 +1,6 @@
 import unittest
 
-from no_comments.html_source import find_html_comment_violations
+from no_comment.html_source import find_html_comment_violations
 
 
 class HtmlCommentDetection(unittest.TestCase):

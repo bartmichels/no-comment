@@ -1,6 +1,6 @@
 import unittest
 
-from no_comments.discovery import classify_file, extension_of, normalise_extension
+from no_comment.discovery import classify_file, extension_of, normalise_extension
 
 
 class Classification(unittest.TestCase):

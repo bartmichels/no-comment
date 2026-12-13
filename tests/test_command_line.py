@@ -11,7 +11,7 @@ def run_checker(working_directory, arguments):
     environment = dict(os.environ)
     environment["PYTHONPATH"] = PACKAGE_ROOT
     return subprocess.run(
-        [sys.executable, "-m", "no_comments"] + arguments,
+        [sys.executable, "-m", "no_comment"] + arguments,
         cwd=working_directory,
         env=environment,
         stdout=subprocess.PIPE,
