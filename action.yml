@@ -1,0 +1,35 @@
+name: no-comments
+description: Check that a repository contains no comments and no markdown files
+
+inputs:
+  root:
+    description: Directory to check, relative to the workspace
+    required: false
+    default: "."
+  allow:
+    description: Space separated paths that are permitted to exist or to contain comments
+    required: false
+    default: ""
+  unchecked-extensions:
+    description: Space separated extensions to accept without a comment strategy
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CHECKER_ROOT: ${{ inputs.root }}
+        CHECKER_ALLOW: ${{ inputs.allow }}
+        CHECKER_UNCHECKED: ${{ inputs['unchecked-extensions'] }}
+      run: |
+        set -euo pipefail
+        arguments=(--root "$CHECKER_ROOT")
+        for allowed in $CHECKER_ALLOW; do
+          arguments+=(--allow "$allowed")
+        done
+        for extension in $CHECKER_UNCHECKED; do
+          arguments+=(--unchecked-extension "$extension")
+        done
+        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m no_comments "${arguments[@]}"
