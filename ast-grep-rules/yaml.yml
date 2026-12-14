@@ -7,3 +7,9 @@ rule:
     - any:
         - kind: comment
     - not: { regex: '^#!' }
+    - not:
+        all:
+          - regex: '^#\s*v\S+$'
+          - follows:
+              regex: '@[0-9a-f]{40}$'
+              stopBy: neighbor
