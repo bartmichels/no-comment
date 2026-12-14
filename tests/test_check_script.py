@@ -61,12 +61,24 @@ class StringsAreNotComments(unittest.TestCase):
 
 
 class ExtensionCoverage(unittest.TestCase):
-    def test_an_extension_without_a_strategy_fails(self):
+    def test_an_extension_without_a_strategy_is_ignored(self):
         with tempfile.TemporaryDirectory() as directory:
             write_file(directory, "archive.tar", "payload\n")
             result = run_check(directory)
-            self.assertEqual(result.returncode, 1)
-            self.assertIn("no entry in languages.json", result.stdout)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+
+    def test_an_extension_without_a_strategy_is_still_counted_as_unknown(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "archive.tar", "payload\n")
+            result = run_check(directory)
+            self.assertIn("1 unknown", result.stderr)
+
+    def test_an_ignored_extension_does_not_mask_a_comment_elsewhere(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "archive.tar", "payload\n")
+            write_file(directory, "script.sh", "echo hi # explanation\n")
+            self.assertEqual(run_check(directory).returncode, 1)
 
     def test_an_extension_can_be_declared_unchecked(self):
         with tempfile.TemporaryDirectory() as directory:
