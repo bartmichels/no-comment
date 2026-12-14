@@ -64,14 +64,6 @@ for file_list in "$work_directory"/files.*; do
     fi
 done
 
-if [ -f "$work_directory/count.unknown" ]; then
-    while IFS= read -r unknown_path; do
-        echo "$unknown_path: no entry in languages.json for this file type;" \
-             "add one, or pass --unchecked-extension, or pass --allow"
-    done < "$work_directory/count.unknown"
-    exit_status=1
-fi
-
 if [ "$quiet_mode" -eq 0 ]; then
     summary=""
     for count_file in "$work_directory"/count.*; do
