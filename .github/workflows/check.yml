@@ -10,6 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: validate-own-structure
+        uses: bartmichels/file-whitelist@ea270cc856d9537f0f081f10e9b7adb991f3985b # v0.0.1
+
       - name: install-ast-grep
         run: npm install --global @ast-grep/cli
 

@@ -1,0 +1,20 @@
+.file-whitelist
+.gitignore
+LICENSE
+README.md
+action.yml
+ast-grep-scan.sh
+check.sh
+languages.json
+ast-grep-rules/
+    *.yml
+languages/
+    *.sh
+no_comment/
+    *.py
+tests/
+    *.py
+.github/
+    dependabot.yml
+    workflows/
+        *.yml
