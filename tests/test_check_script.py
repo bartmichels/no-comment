@@ -60,6 +60,37 @@ class StringsAreNotComments(unittest.TestCase):
             self.assertEqual(run_check(directory).returncode, 0)
 
 
+class PinnedActionVersionComments(unittest.TestCase):
+    PINNED_SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
+
+    def workflow_with_step(self, step_line):
+        return "jobs:\n  check:\n    steps:\n      - " + step_line + "\n"
+
+    def test_a_version_comment_on_a_sha_pinned_action_is_allowed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "flow.yml", self.workflow_with_step(
+                "uses: actions/checkout@" + self.PINNED_SHA + " # v7.0.1"))
+            self.assertEqual(run_check(directory).returncode, 0)
+
+    def test_prose_after_a_sha_pinned_action_is_still_caught(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "flow.yml", self.workflow_with_step(
+                "uses: actions/checkout@" + self.PINNED_SHA + " # prose instead"))
+            self.assertEqual(run_check(directory).returncode, 1)
+
+    def test_a_version_comment_without_a_sha_pin_is_still_caught(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "flow.yml", self.workflow_with_step(
+                "uses: actions/checkout@v7 # v7.0.1"))
+            self.assertEqual(run_check(directory).returncode, 1)
+
+    def test_a_version_comment_on_an_unrelated_key_is_still_caught(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_file(directory, "flow.yml", self.workflow_with_step(
+                "name: build # v7.0.1"))
+            self.assertEqual(run_check(directory).returncode, 1)
+
+
 class ExtensionCoverage(unittest.TestCase):
     def test_an_extension_without_a_strategy_is_ignored(self):
         with tempfile.TemporaryDirectory() as directory:
