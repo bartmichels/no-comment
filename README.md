@@ -46,7 +46,3 @@ git clone https://github.com/bartmichels/no-comment.git && npm install --global 
 ```
 
 Requires `python3` and `ast-grep`.
-
-## Licence
-
-MIT.
